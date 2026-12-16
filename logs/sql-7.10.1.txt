@@ -1,0 +1,6 @@
+SELECT `install_log`.`id` FROM `install_log` WHERE ((`install_log`.`user_id` = ? AND `install_log`.`package_name` = ?) AND 1=1)
+INSERT INTO `install_log` (`user_id`,`package_name`,`created_at`,`updated_at`) VALUES (?,?,?,?)
+SELECT `install_log`.`id`, `install_log`.`user_id`, `install_log`.`package_name`, `install_log`.`created_at`, `install_log`.`updated_at` FROM `install_log` WHERE `install_log`.`id` = ? LIMIT ? OFFSET ?
+-- Implicit "COMMIT" query via underlying driver
+SELECT COUNT(*) AS `_count$_all` FROM (SELECT `install_log`.`id` FROM `install_log` WHERE `install_log`.`user_id` LIKE CONCAT(?, '%')) AS `sub`
+{"prisma":"7.10.1","mode":"plain","rounds":1,"concurrency":1,"errors":{},"rows":1}

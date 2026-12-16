@@ -48,7 +48,8 @@ async function main() {
   if (!run) throw new Error(`unknown mode: ${mode}`);
 
   // 実行ごとに新しいキーを使う。deleteMany で消した直後の同じキーは削除マーク付きの行として残り、
-  // それに対するロックで本番では起きないデッドロック（P2034）が混ざるため。
+  // それに対するロックが絡んだデッドロック（P2034）が混ざった（logs/deadlock-reused-key.txt）。
+  // ここで調べたいのは「新しいキーへの同時 upsert」なので、条件を絞る。
   const runId = Date.now().toString(36);
   const errors = {};
   for (let i = 0; i < Number(rounds); i++) {

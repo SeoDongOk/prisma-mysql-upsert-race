@@ -1,0 +1,7 @@
+BEGIN
+SELECT `race`.`install_log`.`id` FROM `race`.`install_log` WHERE ((`race`.`install_log`.`user_id` = ? AND `race`.`install_log`.`package_name` = ?) AND 1=1)
+INSERT INTO `race`.`install_log` (`id`,`user_id`,`package_name`,`created_at`,`updated_at`) VALUES (?,?,?,?,?)
+SELECT `race`.`install_log`.`id`, `race`.`install_log`.`user_id`, `race`.`install_log`.`package_name`, `race`.`install_log`.`created_at`, `race`.`install_log`.`updated_at` FROM `race`.`install_log` WHERE `race`.`install_log`.`id` = ? LIMIT ? OFFSET ?
+COMMIT
+SELECT COUNT(*) FROM (SELECT `race`.`install_log`.`id` FROM `race`.`install_log` WHERE `race`.`install_log`.`user_id` LIKE ?) AS `sub`
+{"prisma":"4.16.2","mode":"plain","rounds":1,"concurrency":1,"errors":{},"rows":1}
